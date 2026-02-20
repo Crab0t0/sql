@@ -7,7 +7,6 @@ import java.util.Locale;
 
 public class DataHelper {
     private static final Faker faker = new Faker(new Locale("en"));
-
     private DataHelper() {
     }
 
@@ -19,5 +18,8 @@ public class DataHelper {
 
     public static AuthInfo getAuthInfo() {
         return new AuthInfo(faker.name().username(), "qwerty123");
+    }
+    public static String randomPassword() {
+        return faker.internet().password();
     }
 }

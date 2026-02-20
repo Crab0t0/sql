@@ -8,7 +8,7 @@ import static com.codeborne.selenide.Condition.visible;
 
 
 public class VerificationPage {
-    private final SelenideElement codeField = $("[data-test-id='code'] input");
+    private final SelenideElement codeField = $("[data-test-id='code'] input").shouldBe(visible);
     private final SelenideElement verifyButton = $("[data-test-id='action-verify']");
 
     public VerificationPage() {

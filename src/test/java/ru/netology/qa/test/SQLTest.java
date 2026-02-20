@@ -40,15 +40,13 @@ public class SQLTest {
         var authInfo = DataHelper.getAuthInfo();
         SQLHelper.addUser(authInfo);
 
-        loginPage.noValidLogin(authInfo.getLogin(), "invalid-password");
+        loginPage.auth(authInfo.getLogin(), DataHelper.randomPassword());
         loginPage.verifyErrorNotification();
-        loginPage.cleanFields();
 
-        loginPage.noValidLogin(authInfo.getLogin(), "invalid-password");
+        loginPage.auth(authInfo.getLogin(), DataHelper.randomPassword());
         loginPage.verifyErrorNotification();
-        loginPage.cleanFields();
-
-        loginPage.noValidLogin(authInfo.getLogin(), "invalid-password");
+        
+        loginPage.auth(authInfo.getLogin(), DataHelper.randomPassword());
         loginPage.verifyErrorNotification();
 
         var status = SQLHelper.getUserStatus(authInfo.getLogin());

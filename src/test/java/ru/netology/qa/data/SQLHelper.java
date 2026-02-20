@@ -47,12 +47,6 @@ public class SQLHelper {
 
 
     public static String getVerificationCode(String login) {
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
         var codeSQL = "SELECT code FROM auth_codes WHERE user_id = (SELECT id FROM users WHERE login = ?) ORDER BY created DESC LIMIT 1;";
 
         try (var conn = getConn()) {
